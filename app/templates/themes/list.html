@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Themes — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Recurring Themes</h1></div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-body" style="padding:0">
+    {% if themes %}
+    <table>
+      <thead><tr><th>Theme</th><th>Occurrences</th><th>First Seen</th><th>Last Seen</th></tr></thead>
+      <tbody>
+        {% for theme in themes %}
+        <tr>
+          <td style="font-weight:500">{{ theme.name }}</td>
+          <td><span class="badge badge-medium">{{ theme.occurrence_count }}</span></td>
+          <td class="text-small text-muted">{{ theme.first_seen.strftime('%b %d, %Y') }}</td>
+          <td class="text-small text-muted">{{ theme.last_seen.strftime('%b %d, %Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">🏷</div>
+      <p>No themes yet. Run analysis on a meeting to extract themes automatically.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

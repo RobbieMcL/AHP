@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Stakeholders — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Stakeholders</h1></div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-body" style="padding:0">
+    {% if people %}
+    <table>
+      <thead><tr><th>Name</th><th>Role</th><th>Organization</th><th>Meetings</th><th>Notes</th></tr></thead>
+      <tbody>
+        {% for person in people %}
+        <tr>
+          <td style="font-weight:500">{{ person.name }}</td>
+          <td class="text-small">{{ person.role or '—' }}</td>
+          <td class="text-small text-muted">{{ person.organization or '—' }}</td>
+          <td class="text-small">{{ person.meeting_people|length }}</td>
+          <td class="text-small text-muted">{{ person.notes[:60] if person.notes else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">👥</div>
+      <p>No stakeholders recorded yet. Add participants to meetings to track stakeholders.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

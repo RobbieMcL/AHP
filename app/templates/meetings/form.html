@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if meeting else 'New' }} Meeting — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>{{ 'Edit Meeting' if meeting else 'New Meeting' }}</h1>
+  <a href="{{ url_for('meetings.list_meetings') }}" class="btn btn-outline btn-sm">← Back</a>
+</div>
+
+<form method="post" style="margin-top:20px">
+  <div class="card">
+    <div class="card-header">Meeting Details</div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" name="title" class="form-control" required value="{{ meeting.title if meeting else '' }}" placeholder="Q3 Planning Session">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" name="meeting_date" class="form-control" value="{{ meeting.meeting_date.isoformat() if meeting else '' }}">
+        </div>
+        <div class="form-group">
+          <label>Meeting Type</label>
+          <select name="meeting_type" class="form-control">
+            {% for value, label in meeting_types %}
+            <option value="{{ value }}" {{ 'selected' if meeting and meeting.meeting_type == value }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Project / Topic</label>
+          <input type="text" name="project" class="form-control" value="{{ meeting.project if meeting else '' }}" placeholder="Product Roadmap">
+        </div>
+        <div class="form-group">
+          <label>Participants</label>
+          <input type="text" name="participants" class="form-control"
+            value="{{ meeting.participants | map(attribute='name') | join(', ') if meeting else '' }}"
+            placeholder="Alice, Bob, Charlie">
+          <div class="form-hint">Comma-separated names</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tags</label>
+        <input type="text" name="tags" class="form-control" value="{{ meeting.tags if meeting else '' }}" placeholder="budget, Q3, strategy">
+        <div class="form-hint">Comma-separated tags</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Transcript</div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Paste transcript text</label>
+        <textarea name="transcript" class="form-control" style="min-height:300px" placeholder="Paste your meeting transcript here...">{{ meeting.transcript if meeting else '' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Notes</div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Additional notes</label>
+        <textarea name="notes" class="form-control" placeholder="Any notes about context, follow-up, etc.">{{ meeting.notes if meeting else '' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <a href="{{ url_for('meetings.list_meetings') }}" class="btn btn-outline">Cancel</a>
+    <button type="submit" class="btn btn-primary">{{ 'Save Changes' if meeting else 'Create Meeting' }}</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Tasks — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Tasks</h1>
+  <div class="actions">
+    <a href="{{ url_for('tasks.new_task') }}" class="btn btn-primary btn-sm">+ New Task</a>
+  </div>
+</div>
+
+<!-- Filters -->
+<div style="display:flex;gap:8px;margin-top:20px;margin-bottom:16px;flex-wrap:wrap">
+  <a href="{{ url_for('tasks.list_tasks') }}" class="btn btn-sm {{ 'btn-primary' if not status_filter and not priority_filter else 'btn-outline' }}">All</a>
+  {% for s in statuses %}
+  <a href="{{ url_for('tasks.list_tasks', status=s) }}" class="btn btn-sm {{ 'btn-primary' if status_filter == s else 'btn-outline' }}">{{ s.replace('_',' ').title() }}</a>
+  {% endfor %}
+  <span style="margin-left:8px;color:var(--text-muted);font-size:13px">Priority:</span>
+  {% for p in priorities %}
+  <a href="{{ url_for('tasks.list_tasks', priority=p) }}" class="btn btn-sm {{ 'btn-primary' if priority_filter == p else 'btn-outline' }}">{{ p.title() }}</a>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if tasks %}
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Owner</th>
+          <th>Due</th>
+          <th>Source</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>
+            <span class="dot dot-{{ task.priority }}"></span>
+            <span style="font-weight:500">{{ task.title }}</span>
+            {% if task.description %}<div class="text-muted text-small" style="padding-left:12px">{{ task.description[:80] }}{% if task.description|length > 80 %}…{% endif %}</div>{% endif %}
+          </td>
+          <td><span class="badge badge-{{ task.priority }}">{{ task.priority }}</span></td>
+          <td>
+            <form method="post" action="{{ url_for('tasks.update_status', task_id=task.id) }}" style="display:inline">
+              <select name="status" class="form-control" style="width:auto;padding:2px 6px;font-size:12px;display:inline" onchange="this.form.submit()">
+                {% for s in statuses %}
+                <option value="{{ s }}" {{ 'selected' if task.status == s }}>{{ s.replace('_',' ').title() }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </td>
+          <td class="text-small">{{ task.owner or '—' }}</td>
+          <td class="text-small text-muted">{{ task.due_date or '—' }}</td>
+          <td class="text-small text-muted">
+            {% if task.source_meeting %}
+            <a href="{{ url_for('meetings.detail', meeting_id=task.source_meeting.id) }}" style="color:var(--primary);text-decoration:none">{{ task.source_meeting.title[:30] }}</a>
+            {% else %}—{% endif %}
+          </td>
+          <td style="white-space:nowrap">
+            {% if task.status != 'done' %}
+            <form method="post" action="{{ url_for('tasks.complete_task', task_id=task.id) }}" style="display:inline">
+              <button type="submit" class="btn btn-success btn-xs">✓</button>
+            </form>
+            {% endif %}
+            <a href="{{ url_for('tasks.edit_task', task_id=task.id) }}" class="btn btn-outline btn-xs">Edit</a>
+            <form method="post" action="{{ url_for('tasks.delete_task', task_id=task.id) }}" style="display:inline" onsubmit="return confirm('Delete task?')">
+              <button type="submit" class="btn btn-danger btn-xs">×</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">✅</div>
+      <p>No tasks match this filter. <a href="{{ url_for('tasks.new_task') }}">Create a task</a> or run analysis on a meeting to auto-generate tasks.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

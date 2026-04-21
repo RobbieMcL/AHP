@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Meetings — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Meetings</h1>
+  <div class="actions">
+    <a href="{{ url_for('meetings.import_transcript') }}" class="btn btn-primary btn-sm">Import Transcript</a>
+    <a href="{{ url_for('meetings.new_meeting') }}" class="btn btn-outline btn-sm">New Meeting</a>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-body" style="padding:0">
+    {% if meetings %}
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Project</th>
+          <th>Participants</th>
+          <th>Analysis</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in meetings %}
+        <tr>
+          <td><a href="{{ url_for('meetings.detail', meeting_id=m.id) }}" style="color:var(--primary);text-decoration:none;font-weight:500">{{ m.title }}</a></td>
+          <td class="text-small text-muted">{{ m.meeting_date }}</td>
+          <td class="text-small">{{ m.meeting_type.replace('_',' ').title() }}</td>
+          <td class="text-small text-muted">{{ m.project or '—' }}</td>
+          <td class="text-small">
+            {% for p in m.participants[:3] %}{{ p.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+            {% if m.participants|length > 3 %} +{{ m.participants|length - 3 }}{% endif %}
+          </td>
+          <td>
+            {% if m.latest_analysis %}
+            <span class="badge badge-{{ m.latest_analysis.provider }}">{{ m.latest_analysis.provider }}</span>
+            {% else %}
+            <span class="text-muted text-small">none</span>
+            {% endif %}
+          </td>
+          <td style="white-space:nowrap">
+            {% if m.latest_analysis %}
+            <a href="{{ url_for('analysis.view_analysis', analysis_id=m.latest_analysis.id) }}" class="btn btn-outline btn-xs">View</a>
+            {% else %}
+            <a href="{{ url_for('analysis.run_analysis', meeting_id=m.id) }}" class="btn btn-primary btn-xs">Analyze</a>
+            {% endif %}
+            <a href="{{ url_for('meetings.edit_meeting', meeting_id=m.id) }}" class="btn btn-outline btn-xs">Edit</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <p>No meetings yet. <a href="{{ url_for('meetings.import_transcript') }}">Import a transcript</a> or <a href="{{ url_for('meetings.new_meeting') }}">create a meeting</a>.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

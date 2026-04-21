@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Insights — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Insights Overview</h1></div>
+
+<div class="stats-grid" style="margin-top:20px">
+  <div class="stat-card">
+    <div class="stat-number">{{ total_meetings }}</div>
+    <div class="stat-label">Total Meetings</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">{{ total_tasks }}</div>
+    <div class="stat-label">Total Tasks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" style="color:var(--warning)">{{ open_tasks }}</div>
+    <div class="stat-label">Open Tasks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" style="color:var(--success)">{{ done_tasks }}</div>
+    <div class="stat-label">Done Tasks</div>
+  </div>
+  {% if total_tasks > 0 %}
+  <div class="stat-card">
+    <div class="stat-number">{{ ((done_tasks / total_tasks) * 100) | int }}%</div>
+    <div class="stat-label">Completion Rate</div>
+  </div>
+  {% endif %}
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <!-- Top Themes -->
+  <div class="card">
+    <div class="card-header">Top Recurring Themes <a href="{{ url_for('themes.list_themes') }}" class="btn btn-xs btn-outline">All</a></div>
+    <div class="card-body">
+      {% if top_themes %}
+      <div class="theme-cloud">
+        {% for theme in top_themes %}
+        <span class="theme-pill">{{ theme.name }} <span class="count">{{ theme.occurrence_count }}</span></span>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted text-small">Run analysis on meetings to surface themes.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Coaching Snapshot -->
+  <div class="card">
+    <div class="card-header">Coaching Snapshot <a href="{{ url_for('themes.coaching_overview') }}" class="btn btn-xs btn-outline">All</a></div>
+    <div class="card-body">
+      {% if strengths %}
+      <p class="text-small text-muted mb-1" style="font-weight:600">Strengths</p>
+      {% for s in strengths %}
+      <div class="coaching-item strength" style="margin-bottom:6px">
+        <div class="cat">{{ s.category }} · {{ s.meeting.title[:30] }}</div>
+        {{ s.content[:100] }}{% if s.content|length > 100 %}…{% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% if weaknesses %}
+      <p class="text-small text-muted mb-1 mt-2" style="font-weight:600">Growth Areas</p>
+      {% for w in weaknesses %}
+      <div class="coaching-item weakness" style="margin-bottom:6px">
+        <div class="cat">{{ w.category }} · {{ w.meeting.title[:30] }}</div>
+        {{ w.content[:100] }}{% if w.content|length > 100 %}…{% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% if not strengths and not weaknesses %}
+      <p class="text-muted text-small">No coaching notes yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

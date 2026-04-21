@@ -1,0 +1,35 @@
+Q2 Review Executive Session
+Date: 2026-03-10
+Participants: Sarah Chen (CEO), Marcus Webb (CTO), Priya Nair (CFO), James Okafor (VP Product), You (VP Engineering)
+
+[00:00] Sarah: Let's do a quick Q2 retro before we start forward planning. What landed well and where did we struggle?
+
+[00:10] James: From Product's view — we shipped the onboarding redesign on time, which was huge. Analytics slipped by 3 weeks. The team was stretched thin and I don't think we had enough design capacity.
+
+[00:25] You: Engineering perspective: we met all our sprint velocity targets but burned out two engineers in the process. The on-call rotation was badly imbalanced and I should have caught that earlier. I've been meaning to fix the rotation since January.
+
+[00:40] Marcus: The infrastructure side — database migration is 60% done. It's going slower than planned. We underestimated the complexity of the schema changes. It's not at risk but it's tight.
+
+[00:50] Priya: Financially, we came in 4% under budget for Q2 which is positive. The contractor spend was the main overage but it was offset by the delayed hiring. Net-net we're fine.
+
+[01:02] Sarah: What are the main learnings for Q3?
+
+[01:08] You: We need to be more explicit about engineering capacity before we commit to product timelines. We've been saying yes and then scrambling. That pattern isn't sustainable.
+
+[01:18] James: And design resource bottleneck is real. We share one designer with marketing and that doesn't work when we have big product bets.
+
+[01:27] Sarah: Noted on both. For Q3 planning, I want engineering and product to submit a joint capacity plan before we finalize commitments. And I'll look at the design resource question.
+
+[01:38] Priya: I also want to flag that budget approvals for contractors have been slow. The PO process takes too long. I'm going to streamline it — engineering should be able to approve up to $20K without waiting for a procurement meeting.
+
+[01:52] You: That would make a real difference. Three weeks waiting for contractor POs last quarter was a genuine drag.
+
+[01:58] Sarah: Priya, let's get that policy updated before Q3. Any other items?
+
+[02:05] Marcus: The on-call burnout issue You mentioned — I want to flag this as a retention risk. We've already lost one senior engineer this year partly due to on-call load. If we don't fix the rotation structure, we'll lose more.
+
+[02:18] Sarah: Agreed. This has to be a Q3 priority action. You and Marcus — I want a proposed rotation structure on my desk by end of April.
+
+[02:27] You: We'll get it done.
+
+[02:29] Sarah: Good session. Let's use these learnings to set up Q3 for success.

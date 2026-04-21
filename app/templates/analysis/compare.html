@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Compare — {{ meeting.title }}{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Comparison: {{ meeting.title }}</h1>
+  <a href="{{ url_for('meetings.detail', meeting_id=meeting.id) }}" class="btn btn-outline btn-sm">← Back</a>
+</div>
+
+<div style="margin-top:20px">
+  <div class="card">
+    <div class="card-header">Related Prior Meetings</div>
+    <div class="card-body">
+      <p class="text-muted text-small mb-3">These meetings were matched by type, project, participants, or tags.</p>
+      {% if prior_meetings %}
+      <table>
+        <thead>
+          <tr><th>Meeting</th><th>Date</th><th>Type</th><th>Project</th><th>Analysis</th></tr>
+        </thead>
+        <tbody>
+          {% for pm in prior_meetings %}
+          <tr>
+            <td><a href="{{ url_for('meetings.detail', meeting_id=pm.id) }}" style="color:var(--primary);text-decoration:none;font-weight:500">{{ pm.title }}</a></td>
+            <td class="text-small text-muted">{{ pm.meeting_date }}</td>
+            <td class="text-small">{{ pm.meeting_type.replace('_',' ').title() }}</td>
+            <td class="text-small text-muted">{{ pm.project or '—' }}</td>
+            <td>
+              {% if pm.latest_analysis %}
+              <a href="{{ url_for('analysis.view_analysis', analysis_id=pm.latest_analysis.id) }}" class="btn btn-outline btn-xs">View Analysis</a>
+              {% else %}
+              <span class="text-muted text-small">no analysis</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <p>No related prior meetings found. Add more meetings with similar type, project, participants, or tags to see comparison insights.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if meeting.latest_analysis and meeting.latest_analysis.comparison_notes_dict %}
+  {% set comp = meeting.latest_analysis.comparison_notes_dict %}
+  {% if not comp.get('note') %}
+  <div class="card">
+    <div class="card-header">Comparison Insights (from latest analysis)</div>
+    <div class="card-body">
+      <div class="comparison-grid">
+        {% if comp.get('recurring_themes') %}
+        <div class="comparison-block">
+          <h4>Recurring Themes</h4>
+          <ul>{% for t in comp.recurring_themes %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if comp.get('unresolved_repeated_issues') %}
+        <div class="comparison-block">
+          <h4>Unresolved Repeated Issues</h4>
+          <ul>{% for t in comp.unresolved_repeated_issues %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if comp.get('stakeholder_changes') %}
+        <div class="comparison-block">
+          <h4>Stakeholder Changes</h4>
+          <ul>{% for t in comp.stakeholder_changes %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if comp.get('communication_weaknesses') %}
+        <div class="comparison-block">
+          <h4>Communication Patterns</h4>
+          <ul>{% for t in comp.communication_weaknesses %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
