@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Import Transcript — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Import Transcript</h1>
+  <a href="{{ url_for('meetings.list_meetings') }}" class="btn btn-outline btn-sm">← Back</a>
+</div>
+
+<div class="card" style="margin-top:20px;max-width:800px">
+  <div class="card-header">Paste or Type Transcript</div>
+  <div class="card-body">
+    <p class="text-muted text-small mb-3">Paste transcript text from your iPhone voice notes, Otter.ai, or any source. A meeting record will be created and you can run analysis immediately.</p>
+    <form method="post">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" class="form-control" placeholder="Meeting title (auto-filled if blank)">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" name="meeting_date" class="form-control">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Meeting Type</label>
+          <select name="meeting_type" class="form-control">
+            {% for value, label in meeting_types %}
+            <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project / Topic</label>
+          <input type="text" name="project" class="form-control" placeholder="Optional">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tags</label>
+        <input type="text" name="tags" class="form-control" placeholder="budget, Q3, strategy (comma-separated)">
+      </div>
+      <div class="form-group">
+        <label>Transcript *</label>
+        <textarea name="transcript" class="form-control" style="min-height:400px" required
+          placeholder="Paste your meeting transcript here...&#10;&#10;Example format:&#10;[00:00] Alice: Good morning everyone...&#10;[00:15] Bob: Thanks for joining..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <a href="{{ url_for('meetings.list_meetings') }}" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">Import & Create Meeting</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

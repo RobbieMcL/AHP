@@ -1,0 +1,69 @@
+Product-Engineering Stakeholder Alignment
+Date: 2026-04-07
+Participants: James Okafor (VP Product), You (VP Engineering), Anika Rossi (Lead Designer), Tom Burke (Engineering Manager), Rachel Kim (Product Manager)
+
+[00:00] You: Thanks everyone. Goal today is to get aligned on the mobile redesign scope before we resource it. I want to walk out with a locked feature list and a shared understanding of what's in v1 versus later.
+
+[00:14] James: Agreed. Rachel, take us through what Product is asking for in v1.
+
+[00:19] Rachel: We have eight features on the original list. After review with customers last week, I'd argue five are truly v1: redesigned home screen, improved navigation, push notifications, offline mode, and accessibility compliance. The other three — advanced filtering, social sharing, and widgets — are delighters but not core.
+
+[00:42] Tom: That's more manageable. Offline mode is the wildcard. It requires a significant local-sync architecture change. We're talking 8-10 weeks just for that feature.
+
+[00:54] You: Right. Offline mode was scoped as 'large' in our last sprint estimation. It's not a feature, it's almost a platform change.
+
+[01:05] Anika: From design, offline mode also requires a whole new pattern for conflict resolution UI — empty states, sync indicators, error handling. We don't have designs for any of that.
+
+[01:15] James: How important is offline mode to customers? Rachel, what's the signal?
+
+[01:20] Rachel: In our user interviews, 6 out of 12 mentioned connectivity as a pain point. But when we dug in, they were describing spotty WiFi during meetings, not true offline. Push notifications would probably solve 80% of that pain.
+
+[01:35] You: That changes the calculus significantly. If the real pain is notification reliability, we can address that in 2 weeks, not 10.
+
+[01:42] Tom: I'd much rather do that. Offline mode is a real risk to the Q3 timeline.
+
+[01:48] James: Okay. I'm open to cutting offline mode from v1 if we can commit to it for Q4 and communicate that to customers.
+
+[01:56] You: Agreed, and we can put it on the public roadmap so customers see it's coming.
+
+[02:02] Anika: I want to flag something on the accessibility compliance requirement. To meet WCAG 2.1 AA we need an audit, and the audit vendor we use has a 4-week lead time. If we don't book them this week, we won't have results in time for v1 launch.
+
+[02:18] You: I wasn't aware of the lead time. Can we book them now?
+
+[02:23] Anika: I can send the engagement request today if James approves the budget — it's about $12,000.
+
+[02:28] James: Approved. Send me the invoice details and I'll get it through procurement.
+
+[02:32] You: Good. Tom, what's your read on the home screen and navigation complexity?
+
+[02:38] Tom: Home screen redesign is 3 weeks. Navigation is 2 weeks. Those are straightforward. Push notifications — 2 weeks. Accessibility fixes post-audit — unknown until we see the audit results, but historically 1-2 weeks for apps our size.
+
+[02:52] You: So without offline mode, we're looking at roughly 10 weeks of engineering work, plus 1-2 weeks for accessibility remediation after the audit.
+
+[03:00] Rachel: That gets us to launch in early August, which aligns with the marketing window James and I discussed.
+
+[03:08] James: Yes. I can work with that. I want to confirm: what are we committing to for v1? Home screen, navigation, push notifications, accessibility compliance. And offline mode is explicitly Q4 with a public roadmap entry.
+
+[03:20] You: Confirmed from engineering.
+
+[03:22] Anika: Confirmed from design, as long as we also remove the social sharing requirement — I don't have capacity to design and test that in Q3.
+
+[03:30] James: Done. Social sharing goes to backlog. Rachel, update the PRD today and send it to the group. That's our locked v1 scope.
+
+[03:38] Rachel: Will do. Should I mark advanced filtering and widgets as Q4 or unplanned?
+
+[03:43] James: Q4 tentative. Let's not kill them.
+
+[03:46] You: One last thing — we need design to be fully dedicated to engineering for Q3. Tom flagged that design bandwidth is currently split with marketing. I've raised it with Sarah and she's handling the conversation with the marketing lead today.
+
+[03:57] Anika: That would make a real difference. Right now I'm 50/50. If I'm full-time on mobile, we can probably pull the design phase forward by 3 weeks.
+
+[04:05] You: That's significant. Tom, factor that into the timeline estimate.
+
+[04:09] Tom: Will do. If design is 100%, we might land closer to late July for engineering complete.
+
+[04:15] James: That would be ideal. Okay, let's close. Action items: Rachel updates PRD today, Anika books accessibility audit today, Tom revises timeline estimate by Friday, and James confirms design resource shift with Sarah. Any gaps?
+
+[04:30] You: I'll send a confirmation email to the group once I have the signed-off v1 scope from Rachel.
+
+[04:35] James: Perfect. Thanks everyone — this was a productive session.

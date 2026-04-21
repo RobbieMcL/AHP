@@ -1,0 +1,22 @@
+Personal Weekly Debrief — Voice Note
+Date: 2026-04-18
+
+Okay, recording a quick debrief on this past week. A lot happened and I want to capture it before the weekend.
+
+The exec planning session on Monday went reasonably well, I think. We got to a decision, which was the goal. But I noticed a few things I want to work on. First, I came in with a strong position on sequencing — SSO before mobile — and I was right, but I didn't make enough space for Marcus to voice his infrastructure concern earlier. He brought it up at the end and it almost derailed the plan. I should have done a pre-read with Marcus on Thursday to surface blockers before the meeting. That's a prep habit I keep meaning to build and keep skipping.
+
+Second thing: when Priya said contractors were 2x cost, I felt defensive — like she was questioning engineering's resourcefulness — and I probably came across as a bit sharp when I responded. I need to watch that. In exec settings, finance pushback is almost never personal; it's just doing their job. I should have acknowledged the cost concern first before moving to my counterpoint.
+
+On the stakeholder alignment session Tuesday: I thought that one went really well. I was more in facilitation mode than advocacy mode and I think that's why it worked. We got to a clear scope decision in under 45 minutes. The key move was asking Rachel to clarify the actual customer pain behind offline mode. When she said it was really about spotty WiFi, the whole room reframed it. I should use that "what's the real pain behind the feature?" question more often — it unlocks things.
+
+Tom was good in that meeting too. He's been stepping up. I want to make sure I recognize that publicly — I haven't been great at visible recognition lately.
+
+The thing I'm most behind on: I have three action items from last week's sessions that I haven't followed up on. The contractor search I should have kicked off by Wednesday. The on-call rotation conversation with Marcus — I told Sarah we'd do it this week and we haven't scheduled it yet. And I haven't sent the confirmation email to the mobile v1 team. These are small things but they matter for trust and momentum.
+
+Pattern I'm noticing: I'm good in rooms, getting better at facilitation, but my post-meeting follow-through is inconsistent. I think it's a habits problem, not a priority problem. I genuinely care about these things. I just don't have a reliable system to capture and execute follow-ups. Need to find something that actually sticks — maybe a quick 10-minute voice note to myself at end of each meeting that I can process into tasks.
+
+What went well this week: I'm more comfortable with ambiguity than I was six months ago. The Q3 plan has a lot of moving pieces and instead of feeling anxious about the uncertainty, I was able to hold multiple scenarios at once in the exec meeting and respond to each as it came up. That felt like growth.
+
+What I want to do differently next week: prep calls before the two big meetings, send follow-up within 24 hours, and do one piece of visible recognition for someone on the team. Keep it simple.
+
+End of debrief.

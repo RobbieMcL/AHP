@@ -1,0 +1,61 @@
+Q3 Planning Executive Session
+Date: 2026-04-14
+Participants: Sarah Chen (CEO), Marcus Webb (CTO), Priya Nair (CFO), James Okafor (VP Product), You (VP Engineering)
+
+[00:00] Sarah: Good morning everyone. Thanks for making time. Today we need to lock in Q3 priorities and the associated headcount and budget asks. Let's start with product — James, where are we on the roadmap?
+
+[00:18] James: Thanks Sarah. We have three major bets for Q3: the mobile redesign, the enterprise SSO integration, and the analytics dashboard. The mobile redesign is the highest customer-facing priority. Enterprise SSO is our biggest revenue-protecting ask — we have four enterprise deals contingent on it. Analytics is a nice-to-have for renewals.
+
+[00:45] You: On the engineering side, mobile redesign is about 12 weeks of full team effort if we maintain current team size. SSO is 6 weeks. We can't do both in parallel without adding capacity.
+
+[01:02] Marcus: I agree with that assessment. We've been running lean since the last reorg. The real constraint is senior engineers — we have two seniors who could own either project.
+
+[01:15] Sarah: So the choice is sequential or we grow the team. Priya, what does the budget look like?
+
+[01:22] Priya: We have headcount approval for two additional ICs, but they can't start until July at the earliest. Hiring timeline is probably 8 weeks realistically. So we won't have them for the beginning of Q3.
+
+[01:38] You: That's a problem. If we hire in late June and onboard in July, they're not productive until August. We'd effectively lose 6 weeks of Q3.
+
+[01:50] James: Could we staff up with contractors for the bridge period?
+
+[01:55] Priya: Contractors are 2x the fully-loaded cost. I can approve one contractor for max 8 weeks if we absolutely need it. That's already stretching this quarter's budget.
+
+[02:10] Sarah: Okay. Here's what I'm hearing: enterprise SSO first because of revenue risk, mobile redesign follows. We bring in one contractor for the SSO sprint to hit our enterprise commitments. James, can you work with the four accounts on timeline expectations?
+
+[02:25] James: I can. Three of the four have given us until end of August. One — Meridian Corp — is firmer at July 31. That's the one we'd be risking.
+
+[02:35] You: July 31 is 14 weeks out. SSO in 6 weeks with the current team plus contractor is doable. That gives us 8 weeks of buffer and then we pivot to mobile.
+
+[02:48] Marcus: I'm comfortable with that plan. One risk: we still have the infrastructure migration halfway done. That's a 3-week drag on senior engineer capacity starting in May.
+
+[03:00] Sarah: Marcus, can that migration be paused?
+
+[03:05] Marcus: Not safely. We committed to completing it before our compliance audit in June.
+
+[03:12] Priya: Yes, that's locked in — the audit is contractually obligated.
+
+[03:18] Sarah: Okay. Then the sequence is: finish migration, SSO in parallel where possible, then full team to mobile redesign. James, loop back to Meridian today about the timeline. If they won't extend, we may need to escalate.
+
+[03:32] You: I'll need signed-off headcount approval to start the contractor search this week. Lead times on contract talent are 3-4 weeks right now.
+
+[03:40] Sarah: Priya, can you send the PO authorization today?
+
+[03:44] Priya: Yes, I'll do it before noon.
+
+[03:47] Sarah: Good. Let's also table the analytics dashboard — it goes to Q4. James, manage expectations with the renewal team. Any other blockers?
+
+[03:58] Marcus: We need to revisit the on-call rotation — we've had three engineers flag burnout risk. That's a retention issue if we don't address it.
+
+[04:08] Sarah: Agreed. You and I will do a 1:1 on that this week. Don't let it sit.
+
+[04:15] James: One more thing — the design team is under-resourced for the mobile redesign. We have one designer shared with marketing.
+
+[04:22] Sarah: That's a Q3 headcount gap I wasn't aware of. Can the designer be fully dedicated to engineering for Q3?
+
+[04:30] James: Marketing won't be happy, but yes, I think we can negotiate that.
+
+[04:35] Sarah: I'll talk to the marketing lead today. Okay — final summary: SSO first, Meridian deadline July 31, one contractor approved, analytics to Q4, design resource shift, and Marcus — on-call rotation fix this week. Any final questions?
+
+[04:50] All: No, clear.
+
+[04:52] Sarah: Great. James, send written summary to the group by EOD. Let's execute.

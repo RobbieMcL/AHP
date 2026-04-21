@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Analysis — {{ meeting.title }}{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Analysis: {{ meeting.title }}</h1>
+  <div class="actions">
+    <a href="{{ url_for('meetings.detail', meeting_id=meeting.id) }}" class="btn btn-outline btn-sm">← Meeting</a>
+    <a href="{{ url_for('analysis.run_analysis', meeting_id=meeting.id) }}" class="btn btn-primary btn-sm">Re-run</a>
+    <a href="{{ url_for('analysis.compare', meeting_id=meeting.id) }}" class="btn btn-outline btn-sm">Compare</a>
+  </div>
+</div>
+
+<div style="margin-top:12px;margin-bottom:20px;display:flex;gap:12px;align-items:center">
+  <span class="text-muted text-small">{{ analysis.created_at.strftime('%b %d, %Y %H:%M') }}</span>
+  <span class="badge badge-{{ analysis.provider }}">{{ analysis.provider }}</span>
+  {% if analysis.profile %}<span class="badge badge-medium">{{ analysis.profile.display_name }}</span>{% endif %}
+  <span class="text-muted text-small">{{ meeting.meeting_date }} · {{ meeting.meeting_type.replace('_',' ').title() }}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+  <div>
+    <!-- Executive Summary -->
+    <div class="analysis-section">
+      <div class="analysis-section-header">Executive Summary</div>
+      <div class="analysis-section-body">
+        <p>{{ analysis.executive_summary or 'No summary generated.' }}</p>
+      </div>
+    </div>
+
+    <!-- Detailed Summary -->
+    {% if analysis.detailed_summary %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">Detailed Summary</div>
+      <div class="analysis-section-body">
+        <p>{{ analysis.detailed_summary }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Decisions -->
+    {% if analysis.decisions_list %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">Decisions Made</div>
+      <div class="analysis-section-body">
+        <ul>{% for d in analysis.decisions_list %}<li>{{ d }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Unresolved Issues -->
+    {% if analysis.unresolved_issues_list %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">Unresolved Issues</div>
+      <div class="analysis-section-body">
+        <ul>{% for u in analysis.unresolved_issues_list %}<li>{{ u }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Coaching Notes -->
+    {% if analysis.coaching_notes_list %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">Coaching Notes</div>
+      <div class="analysis-section-body">
+        {% for cn in analysis.coaching_notes_list %}
+        <div class="coaching-item {{ 'strength' if cn.get('is_strength') else 'weakness' }}">
+          <div class="cat">{{ cn.get('category','general') }} · {{ '⭐ Strength' if cn.get('is_strength') else '⚠ Growth area' }}</div>
+          {{ cn.get('note','') }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Comparison Notes -->
+    {% if analysis.comparison_notes_dict %}
+    {% set comp = analysis.comparison_notes_dict %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">
+        Comparison vs Prior Meetings
+        {% if comp.get('prior_meetings_reviewed') %}
+        <span class="text-muted text-small">({{ comp.prior_meetings_reviewed }} reviewed)</span>
+        {% endif %}
+      </div>
+      <div class="analysis-section-body">
+        {% if comp.get('note') %}
+        <p class="text-muted">{{ comp.note }}</p>
+        {% else %}
+        <div class="comparison-grid">
+          {% if comp.get('recurring_themes') %}
+          <div class="comparison-block">
+            <h4>Recurring Themes</h4>
+            <ul>{% for t in comp.recurring_themes %}<li>{{ t }}</li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+          {% if comp.get('unresolved_repeated_issues') %}
+          <div class="comparison-block">
+            <h4>Unresolved Repeated Issues</h4>
+            <ul>{% for t in comp.unresolved_repeated_issues %}<li>{{ t }}</li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+          {% if comp.get('stakeholder_changes') %}
+          <div class="comparison-block">
+            <h4>Stakeholder Changes</h4>
+            <ul>{% for t in comp.stakeholder_changes %}<li>{{ t }}</li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+          {% if comp.get('communication_weaknesses') %}
+          <div class="comparison-block">
+            <h4>Communication Patterns</h4>
+            <ul>{% for t in comp.communication_weaknesses %}<li>{{ t }}</li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Right column -->
+  <div>
+    <!-- Action Items -->
+    <div class="analysis-section">
+      <div class="analysis-section-header">Action Items <span class="badge badge-medium">{{ analysis.action_items_list|length }}</span></div>
+      <div class="analysis-section-body" style="padding:12px">
+        {% if analysis.action_items_list %}
+        {% for item in analysis.action_items_list %}
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div>
+            <span class="dot dot-{{ item.get('priority','medium') }}"></span>
+            <span style="font-size:14px;font-weight:500">{{ item.get('title','') }}</span>
+            <div class="text-muted text-small" style="padding-left:12px">
+              {{ item.get('owner','') }}
+              {% if item.get('due_days') %}· due in {{ item.due_days }} days{% endif %}
+            </div>
+          </div>
+          <span class="badge badge-{{ item.get('priority','medium') }}">{{ item.get('priority','medium') }}</span>
+        </div>
+        {% endfor %}
+        <div style="margin-top:8px">
+          <a href="{{ url_for('tasks.list_tasks') }}" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">View All Tasks →</a>
+        </div>
+        {% else %}
+        <p class="text-muted text-small">No action items identified.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Recurring Themes -->
+    {% if analysis.recurring_themes_list %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">Themes</div>
+      <div class="analysis-section-body">
+        <div class="theme-cloud">
+          {% for t in analysis.recurring_themes_list %}
+          <span class="theme-pill">{{ t }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Prior meetings used -->
+    {% if prior_meetings %}
+    <div class="analysis-section">
+      <div class="analysis-section-header">Related Prior Meetings</div>
+      <div class="analysis-section-body" style="padding:0">
+        <table>
+          {% for pm in prior_meetings %}
+          <tr>
+            <td class="text-small">
+              <a href="{{ url_for('meetings.detail', meeting_id=pm.id) }}" style="color:var(--primary);text-decoration:none">{{ pm.title }}</a>
+              <div class="text-muted" style="font-size:12px">{{ pm.meeting_date }}</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

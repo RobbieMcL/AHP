@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Coaching — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Coaching Notes</h1></div>
+
+<div style="margin-top:20px">
+  {% if by_category %}
+    {% for category, notes in by_category.items() %}
+    <div class="card">
+      <div class="card-header">{{ category.replace('_',' ').title() }}</div>
+      <div class="card-body">
+        {% for note in notes %}
+        <div class="coaching-item {{ 'strength' if note.is_strength else 'weakness' }}">
+          <div class="cat">{{ '⭐ Strength' if note.is_strength else '⚠ Growth area' }} · from <a href="{{ url_for('meetings.detail', meeting_id=note.meeting.id) }}" style="color:inherit">{{ note.meeting.title }}</a> ({{ note.meeting.meeting_date }})</div>
+          {{ note.content }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🧠</div>
+    <p>No coaching notes yet. Run analysis on a meeting to generate coaching insights.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

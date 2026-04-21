@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Meeting Intelligence{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Dashboard</h1>
+  <div class="actions">
+    <a href="{{ url_for('meetings.import_transcript') }}" class="btn btn-primary btn-sm">Import Transcript</a>
+    <a href="{{ url_for('meetings.new_meeting') }}" class="btn btn-outline btn-sm">New Meeting</a>
+  </div>
+</div>
+
+<div class="stats-grid" style="margin-top:20px">
+  <div class="stat-card">
+    <div class="stat-number">{{ total_meetings }}</div>
+    <div class="stat-label">Total Meetings</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">{{ total_tasks }}</div>
+    <div class="stat-label">Total Tasks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" style="color:var(--warning)">{{ open_tasks|length }}</div>
+    <div class="stat-label">Open Tasks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number" style="color:var(--success)">{{ done_tasks }}</div>
+    <div class="stat-label">Completed Tasks</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <!-- Recent Meetings -->
+  <div class="card">
+    <div class="card-header">
+      Recent Meetings
+      <a href="{{ url_for('meetings.list_meetings') }}" class="btn btn-outline btn-xs">View all</a>
+    </div>
+    <div class="card-body" style="padding:0">
+      {% if recent_meetings %}
+      <table>
+        <tbody>
+          {% for m in recent_meetings %}
+          <tr>
+            <td>
+              <a href="{{ url_for('meetings.detail', meeting_id=m.id) }}" style="font-weight:500;color:var(--primary);text-decoration:none">{{ m.title }}</a>
+              <div class="text-muted text-small">{{ m.meeting_type.replace('_',' ').title() }} · {{ m.meeting_date }}</div>
+            </td>
+            <td style="text-align:right;white-space:nowrap">
+              {% if m.latest_analysis %}
+              <a href="{{ url_for('analysis.view_analysis', analysis_id=m.latest_analysis.id) }}" class="btn btn-outline btn-xs">View Analysis</a>
+              {% else %}
+              <a href="{{ url_for('analysis.run_analysis', meeting_id=m.id) }}" class="btn btn-primary btn-xs">Analyze</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No meetings yet. <a href="{{ url_for('meetings.import_transcript') }}">Import a transcript</a> to get started.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Open Tasks -->
+  <div class="card">
+    <div class="card-header">
+      Open Tasks
+      <a href="{{ url_for('tasks.list_tasks') }}" class="btn btn-outline btn-xs">View all</a>
+    </div>
+    <div class="card-body" style="padding:0">
+      {% if open_tasks %}
+      <table>
+        <tbody>
+          {% for task in open_tasks %}
+          <tr>
+            <td>
+              <span class="dot dot-{{ task.priority }}"></span>
+              <span style="font-weight:500">{{ task.title }}</span>
+              {% if task.due_date %}<span class="text-muted text-small"> · due {{ task.due_date }}</span>{% endif %}
+              <div><span class="badge badge-{{ task.status }}">{{ task.status.replace('_',' ') }}</span></div>
+            </td>
+            <td style="text-align:right">
+              <form method="post" action="{{ url_for('tasks.complete_task', task_id=task.id) }}" style="display:inline">
+                <button type="submit" class="btn btn-success btn-xs">✓ Done</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">✅</div>
+        <p>No open tasks. Nice work!</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Top themes -->
+{% if top_themes %}
+<div class="card">
+  <div class="card-header">Recurring Themes</div>
+  <div class="card-body">
+    <div class="theme-cloud">
+      {% for theme in top_themes %}
+      <span class="theme-pill">{{ theme.name }} <span class="count">{{ theme.occurrence_count }}</span></span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

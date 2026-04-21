@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Run Analysis — {{ meeting.title }}{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Run Analysis</h1>
+  <a href="{{ url_for('meetings.detail', meeting_id=meeting.id) }}" class="btn btn-outline btn-sm">← Back to Meeting</a>
+</div>
+
+<div style="max-width:700px;margin-top:20px">
+  <div class="card">
+    <div class="card-header">{{ meeting.title }}</div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;margin-bottom:12px">
+        <span class="text-small text-muted">{{ meeting.meeting_date }}</span>
+        <span class="text-small text-muted">{{ meeting.meeting_type.replace('_',' ').title() }}</span>
+        {% if meeting.project %}<span class="text-small text-muted">{{ meeting.project }}</span>{% endif %}
+        {% if meeting.participants %}<span class="text-small text-muted">{{ meeting.participants|map(attribute='name')|join(', ') }}</span>{% endif %}
+      </div>
+      {% if not meeting.transcript %}
+      <div class="alert alert-warning">This meeting has no transcript. The analysis will use minimal context. Consider adding a transcript first.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="post">
+    <div class="card">
+      <div class="card-header">Analysis Options</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label>Analysis Profile</label>
+          <select name="profile_id" class="form-control">
+            <option value="">— No profile (general) —</option>
+            {% for profile in profiles %}
+            <option value="{{ profile.id }}" {{ 'selected' if meeting.meeting_type == profile.name }}>{{ profile.display_name }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-hint">Profile shapes what the analysis focuses on.</div>
+        </div>
+        <div class="form-group">
+          <label>Provider Override</label>
+          <select name="provider_override" class="form-control">
+            <option value="">— Use app default —</option>
+            <option value="mock">Mock (no API needed)</option>
+            <option value="manual">Manual (blank scaffold)</option>
+            <option value="claude">Claude API (requires ANTHROPIC_API_KEY)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <a href="{{ url_for('meetings.detail', meeting_id=meeting.id) }}" class="btn btn-outline">Cancel</a>
+      <button type="submit" class="btn btn-primary">Run Analysis →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
